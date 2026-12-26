@@ -1,24 +1,30 @@
 import random
 
-secret = random.randint(1, 100)
-tries = 0
+play = "y"
 
-print("Guess a number from 1 to 100")
+while play == "y":
+    secret = random.randint(1, 100)
+    tries = 0
+    guess = 0
 
-while True:
-    text = input("Your guess: ")
+    while tries < 7 and guess != secret:
+        text = input("Enter a number from 1 to 100: ")
 
-    if not text.isdigit():
-        print("Please type a number")
-        continue
+        if not text.isdigit():
+            print("Please enter a number")
+            continue
 
-    guess = int(text)
-    tries += 1
+        guess = int(text)
+        tries += 1
 
-    if guess < secret:
-        print("Too low")
-    elif guess > secret:
-        print("Too high")
-    else:
-        print("Correct! Tries:", tries)
-        break
+        if guess < secret:
+            print("Too low")
+        elif guess > secret:
+            print("Too high")
+        else:
+            print("Correct! Tries:", tries)
+
+    if guess != secret:
+        print("Game over! The number was", secret)
+
+    play = input("Play again? (y/n): ").lower()
